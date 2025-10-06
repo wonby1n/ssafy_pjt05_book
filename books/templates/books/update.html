@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card update-card mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+      <h3 class="text-center mb-4">✏️ Edit Book</h3>
+
+      <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="text-center mt-3">
+          <button type="submit" class="btn btn-custom">Update</button>
+          <a href="{% url 'books:detail' book.pk %}" class="btn btn-outline-success ms-2">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock content %}
